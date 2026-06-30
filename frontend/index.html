@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerCopilot - Your AI Career Companion</title>
+  <!-- Outfit Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- ChartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Auth Screen Container -->
+  <div id="authScreen" class="auth-container">
+    <div class="auth-card">
+      <div class="brand">
+        <i class="fa-solid fa-robot"></i>
+        <h1>AI Career Agent</h1>
+      </div>
+      <p class="subtitle">Your AI Career Companion</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+        <button id="signupTab" class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="input-group">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="authEmail" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="authPassword" placeholder="Password" required>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="primary-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Container -->
+  <div id="appScreen" class="app-container hidden">
+    <!-- Sidebar Navigation (Left) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-box">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="brand-text">
+          <h2>AI CAREER AGENT</h2>
+          <span>Your AI Career Companion</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="switchTab('dashboard')">
+          <i class="fa-solid fa-grid-2"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('resume')">
+          <i class="fa-regular fa-file-lines"></i> Resume & ATS
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('jobs')">
+          <i class="fa-solid fa-briefcase"></i> Job Matches
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('interviews')">
+          <i class="fa-regular fa-calendar-check"></i> Interviews
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('coach')">
+          <i class="fa-regular fa-comments"></i> AI Coach
+        </a>
+        <a href="#" class="nav-item" onclick="alert('Feature coming soon!')">
+          <i class="fa-solid fa-route"></i> Career Roadmap
+        </a>
+        <a href="#" class="nav-item" onclick="alert('Feature coming soon!')">
+          <i class="fa-solid fa-chart-pie"></i> Reports
+        </a>
+        <a href="#" class="nav-item" onclick="alert('Settings menu coming soon!')">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+      </nav>
+
+      <!-- Upgrade Box -->
+      <div class="upgrade-box">
+        <i class="fa-solid fa-crown crown-icon"></i>
+        <h3>Go Premium</h3>
+        <p>Unlock all AI features</p>
+        <button class="upgrade-btn" onclick="alert('Upgrade checkout simulation!')">Upgrade Now <i
+            class="fa-solid fa-arrow-right"></i></button>
+      </div>
+
+      <!-- User Profile Card -->
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="avatar-circle">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div class="user-details">
+            <h4 id="userProfileName">Candidate</h4>
+            <span>Pro Member <i class="fa-solid fa-circle-check verify-badge"></i></span>
+          </div>
+          <button class="logout-btn-icon" onclick="handleLogout()" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Dashboard Tab -->
+      <section id="dashboardTab" class="content-section">
+        <!-- Top Bar Header -->
+        <div class="dashboard-top-bar">
+          <div class="welcome-text">
+            <h1>Welcome! 👋</h1>
+            <p>Your AI agent is here to help you land your dream job.</p>
+          </div>
+          <div class="top-bar-actions">
+            <div class="search-box-container">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Search jobs, skills, companies...">
+            </div>
+            <div class="notification-wrapper" style="position: relative; z-index: 1100;">
+              <button class="icon-btn notification-btn" onclick="toggleNotificationDropdown(event)">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge-dot" id="notificationBadge" style="display:none;">0</span>
+              </button>
+              <div class="notification-dropdown hidden" id="notificationDropdown">
+                <div class="dropdown-header">
+                  <h4>Notifications</h4>
+                  <button class="mark-all-read-btn" onclick="markAllNotificationsRead(event)">Mark all read</button>
+                </div>
+                <div class="dropdown-body" id="notificationItemsList">
+                  <p class="placeholder-text" style="padding: 15px; margin: 0;">No notifications yet.</p>
+                </div>
+              </div>
+            </div>
+            <button class="icon-btn" onclick="alert('Account settings!')">
+              <i class="fa-solid fa-sliders"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Actions Top Row Grid -->
+        <div class="quick-actions-row">
+          <!-- Action 1 -->
+          <div class="action-card">
+            <div class="card-icon-box purple">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <div class="action-card-body">
+              <h3>Upload Resume</h3>
+              <p>AI will analyze your profile</p>
+              <a href="#" class="action-link purple" onclick="switchTab('resume')">Upload Now <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Action 2 -->
+          <div class="action-card">
+            <div class="card-icon-box blue">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="action-card-body">
+              <h3>Autopilot Search</h3>
+              <p>AI finds best job matches</p>
+              <a href="#" class="action-link blue" onclick="startAutopilotPipeline()">Start Search <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Action 3 -->
+          <div class="action-card">
+            <div class="card-icon-box green">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div class="action-card-body">
+              <h3>Review & Apply</h3>
+              <p>Review and apply with ease</p>
+              <a href="#" class="action-link green" onclick="switchTab('jobs')">View Queue <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- ATS Score Dashboard Card -->
+          <div class="ats-gradient-card">
+            <h3>ATS Score</h3>
+            <div class="ats-circle-radial">
+              <svg viewBox="0 0 100 100" class="radial-svg">
+                <circle cx="50" cy="50" r="42" class="track"></circle>
+                <circle cx="50" cy="50" r="42" class="fill" id="gaugeMeter" style="stroke-dashoffset: 263.89;"></circle>
+              </svg>
+              <div class="radial-value" id="gaugeVal">72</div>
+              <span class="radial-total">/100</span>
+            </div>
+            <div class="score-badge" id="quickATSBadge">
+              <i class="fa-solid fa-star"></i> Good Score
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Analytics Charts Grid -->
+        <div class="analytics-row">
+          <!-- Agent Activity Logs Card -->
+          <div class="card stat-card">
+            <h3 class="card-title" style="margin-bottom:15px;">Agent Activity Logs</h3>
+            <div class="logs-container" id="logsContainer">
+              <p class="placeholder-text">No active job applications tracked. Run an "Autonomous Job Hunt" to populate.
+              </p>
+            </div>
+          </div>
+
+          <!-- Application Overview -->
+          <div class="card stat-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+              <h3 class="card-title">Application Overview</h3>
+              <select class="time-filter-select">
+                <option>This Week</option>
+                <option>This Month</option>
+              </select>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="applicationsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Skill Progress -->
+          <div class="card stat-card">
+            <h3 class="card-title" style="margin-bottom:20px;">Skill Progress</h3>
+            <div class="skill-progress-list" id="skillProgressList">
+              <!-- Frontend -->
+              <div class="skill-progress-item">
+                <div class="label-row">
+                  <span>Frontend</span>
+                  <strong>80%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill"
+                    style="width: 80%; background: linear-gradient(to right, #6366f1, #a855f7);"></div>
+                </div>
+              </div>
+              <!-- Python -->
+              <div class="skill-progress-item">
+                <div class="label-row">
+                  <span>Python</span>
+                  <strong>70%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill"
+                    style="width: 70%; background: linear-gradient(to right, #3b82f6, #0ea5e9);"></div>
+                </div>
+              </div>
+              <!-- AI/ML -->
+              <div class="skill-progress-item">
+                <div class="label-row">
+                  <span>AI/ML</span>
+                  <strong>60%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill"
+                    style="width: 60%; background: linear-gradient(to right, #10b981, #34d399);"></div>
+                </div>
+              </div>
+              <!-- Communication -->
+              <div class="skill-progress-item">
+                <div class="label-row">
+                  <span>Communication</span>
+                  <strong>90%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill"
+                    style="width: 90%; background: linear-gradient(to right, #f59e0b, #fbbf24);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: Recent Job Matches & AI Suggestions -->
+        <div class="bottom-dashboard-grid">
+          <!-- Recent matches -->
+          <div class="card stat-card flex-column">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+              <h3 class="card-title">Recent Job Matches</h3>
+              <a href="#" class="view-all-link" onclick="switchTab('jobs')">View All <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="recent-matches-container" id="recentMatchesList">
+              <div class="recent-match-item">
+                <div class="company-icon-square">
+                  <i class="fa-brands fa-react"></i>
+                </div>
+                <div class="match-info">
+                  <h4>React Developer</h4>
+                  <span>Creative Labs</span>
+                </div>
+                <div class="match-percentage-badge">96% Match</div>
+                <div class="match-time">3h ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Suggestion banner -->
+          <div class="ai-suggestion-banner">
+            <div class="banner-content">
+              <h3>AI Suggestion</h3>
+              <p>Practice System Design to land more high-paying roles.</p>
+              <button class="suggestion-btn" onclick="switchTab('coach')">Start Learning <i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <img src="assets/robot_assistant.png" alt="AI Robot Assistant" class="banner-robot-img">
+          </div>
+        </div>
+
+        <!-- Autopilot Status Banner -->
+        <div class="card glass-card autopilot-floating-panel" id="autopilotStatusCard"
+          style="display:none; margin-top:20px;">
+          <div id="autopilotStatus"></div>
+        </div>
+
+        <!-- Pending Approvals Queue -->
+        <div class="card glass-card" style="margin-top:25px;">
+          <h3>Pending Applications Queue (Human review)</h3>
+          <div id="pendingQueueContainer" style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">
+            <p class="placeholder-text">No applications waiting for approval. Run Autopilot to populate this queue.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume & ATS Tab -->
+      <section id="resumeTab" class="content-section hidden">
+        <header class="section-header">
+          <h1>Resume Optimizer & ATS Evaluator</h1>
+          <p>Scan, structure, and optimize your resume for applicant tracking databases</p>
+        </header>
+
+        <div class="resume-grid">
+          <!-- Upload Box -->
+          <div class="card glass-card">
+            <h3>Upload Resume</h3>
+            <div class="upload-dropzone" onclick="document.getElementById('resumeFileInput').click()">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p>Drag & Drop or Click to Upload</p>
+              <span>Supports PDF, DOCX, TXT</span>
+              <input type="file" id="resumeFileInput" style="display:none" onchange="handleResumeUpload(event)">
+            </div>
+            <div id="uploadStatus"></div>
+
+            <div class="action-buttons-row">
+              <button class="primary-btn" onclick="triggerResumeOptimization()"><i
+                  class="fa-solid fa-wand-magic-sparkles"></i> AI Optimize Resume</button>
+              <button class="secondary-btn" onclick="downloadResumePDF()"><i class="fa-solid fa-download"></i> Download
+                PDF</button>
+            </div>
+          </div>
+
+          <!-- Profile Details Editor -->
+          <div class="card glass-card scrollable">
+            <h3>Parsed Profile Details</h3>
+            <div class="form-grid">
+              <div class="input-group-row">
+                <label>Name</label>
+                <input type="text" id="profileName">
+              </div>
+              <div class="input-group-row">
+                <label>Professional Title</label>
+                <input type="text" id="profileTitle">
+              </div>
+              <div class="input-group-row">
+                <label>Phone</label>
+                <input type="text" id="profilePhone">
+              </div>
+              <div class="input-group-row">
+                <label>Email</label>
+                <input type="text" id="profileEmail">
+              </div>
+              <div class="input-group-row">
+                <label>Location</label>
+                <input type="text" id="profileLocation">
+              </div>
+              <div class="input-group-row">
+                <label>Skills (comma separated)</label>
+                <textarea id="profileSkills" rows="3"></textarea>
+              </div>
+              <button class="primary-btn" onclick="saveProfileChanges()">Save Profile</button>
+            </div>
+          </div>
+
+          <!-- ATS Feedback Suggestions -->
+          <div class="card glass-card scrollable full-width" style="grid-column: span 2; margin-top:20px;">
+            <h3>ATS Optimization Suggestions</h3>
+            <ul class="suggestions-list" id="atsSuggestionsList">
+              <li class="placeholder-text">Please upload your resume to generate ATS compatibility analysis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Job Matches Tab -->
+      <section id="jobsTab" class="content-section hidden">
+        <header class="section-header">
+          <div class="header-action-row">
+            <div>
+              <h1>Matched Job Openings</h1>
+              <p>Autonomously fetched and ranked specifically for your profile</p>
+            </div>
+            <button class="primary-btn pulse" onclick="triggerJobSearch()"><i class="fa-solid fa-magnifying-glass"></i>
+              Autonomous Job Hunt</button>
+          </div>
+        </header>
+
+        <div class="jobs-layout">
+          <!-- Job List -->
+          <div class="jobs-list" id="jobsListContainer">
+            <p class="placeholder-text">Click "Autonomous Job Hunt" to initiate multi-agent search.</p>
+          </div>
+
+          <!-- Job Details Panel -->
+          <div class="card glass-card job-details-panel scrollable" id="jobDetailPanel">
+            <p class="placeholder-text text-center">Select a job from the list to view match explanation, generate cover
+              letter, and auto-apply.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interviews Tab -->
+      <section id="interviewsTab" class="content-section hidden">
+        <header class="section-header">
+          <h1>Interviews & AI Mock Prep</h1>
+          <p>Schedule interview rounds and run interactive Gemini mock interviews</p>
+        </header>
+
+        <div class="interview-layout">
+          <!-- Schedule form & List -->
+          <div class="card glass-card scrollable">
+            <h3>Schedule Interview Round</h3>
+            <form onsubmit="handleScheduleInterview(event)" class="form-grid">
+              <div class="input-group-row">
+                <label>Select Job</label>
+                <select id="interviewJobSelect" required></select>
+              </div>
+              <div class="input-group-row">
+                <label>Round / Title</label>
+                <input type="text" id="interviewTitle" placeholder="e.g. Technical Round 1" required>
+              </div>
+              <div class="input-group-row">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="interviewDate" required>
+              </div>
+              <div class="input-group-row">
+                <label>Location / Call Link</label>
+                <input type="text" id="interviewLocation" placeholder="e.g. Zoom link or Office address">
+              </div>
+              <div class="input-group-row">
+                <label>Notes</label>
+                <textarea id="interviewNotes" placeholder="Any details..." rows="2"></textarea>
+              </div>
+              <button type="submit" class="primary-btn">Schedule & Setup Alerts</button>
+            </form>
+
+            <h3 style="margin-top: 30px;">Upcoming Schedule</h3>
+            <div class="interview-list" id="upcomingInterviewsList">
+              <p class="placeholder-text">No interviews scheduled yet.</p>
+            </div>
+          </div>
+
+          <!-- AI Prep Panel -->
+          <div class="card glass-card prep-panel scrollable" id="interviewPrepPanel">
+            <p class="placeholder-text text-center">Select a scheduled interview to load technical preparation
+              materials, practice questions, and HR criteria.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Coach Chat Tab -->
+      <section id="coachTab" class="content-section hidden">
+        <header class="section-header">
+          <h1>Supervisor AI & Career Coach</h1>
+          <p>Chat directly with your primary supervisor orchestrator for instant advice and agent commands</p>
+        </header>
+
+        <div class="card glass-card coach-chat-card">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message system">
+              <i class="fa-solid fa-robot"></i>
+              <div class="message-text">
+                Hello! I am your Supervisor Career Coach Agent. I can help you search jobs, build custom resumes,
+                evaluate skills, or draft cover letters. What would you like to achieve today?
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <input type="text" id="chatInputText"
+              placeholder="Ask Coach advice, or type a command like: 'Analyze my skills gap' or 'Search mid-level node developer jobs'..."
+              onkeydown="if(event.key === 'Enter') sendCoachMessage()">
+            <button class="primary-btn" onclick="sendCoachMessage()"><i class="fa-regular fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Autopilot Progress Modal -->
+      <div id="autopilotModal" class="autopilot-modal hidden">
+        <div class="autopilot-modal-content">
+          <div class="autopilot-modal-header">
+            <div class="autopilot-avatar-container">
+              <div class="autopilot-avatar-pulse"></div>
+              <i class="fa-solid fa-robot autopilot-robot-icon"></i>
+            </div>
+            <h2>Autopilot Career Agent Online</h2>
+            <p>Your multi-agent AI squad is conducting a full job hunt pipeline.</p>
+          </div>
+
+          <div class="autopilot-steps-list">
+            <div class="autopilot-step-item pending" id="step-1">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>1. Resume Builder Agent</h4>
+                <p>Optimizing achievements and projects based on professional standards.</p>
+              </div>
+            </div>
+            <div class="autopilot-step-item pending" id="step-2">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>2. ATS Evaluation Agent</h4>
+                <p>Scanning your updated profile and scoring key skills compatibility.</p>
+              </div>
+            </div>
+            <div class="autopilot-step-item pending" id="step-3">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>3. Job Search Planner Agent</h4>
+                <p>Designing search queries and fetching matched opportunities.</p>
+              </div>
+            </div>
+            <div class="autopilot-step-item pending" id="step-4">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>4. Job Ranking Agent</h4>
+                <p>Scoring and sorting fetched listings relative to your skillset.</p>
+              </div>
+            </div>
+            <div class="autopilot-step-item pending" id="step-5">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>5. Application Decision Agent</h4>
+                <p>Analyzing job fit parameters and determining optimal role match.</p>
+              </div>
+            </div>
+            <div class="autopilot-step-item pending" id="step-6">
+              <div class="step-status-icon"><i class="fa-regular fa-circle"></i></div>
+              <div class="step-details">
+                <h4>6. Cover Letter Agent</h4>
+                <p>Generating a highly-tailored, custom cover letter for the best opening.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="autopilot-modal-footer">
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="autopilotProgressBar"></div>
+            </div>
+            <div class="progress-percentage" id="autopilotProgressPercentage">0% Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <script src="app.js"></script>
+</body>
+
+</html>
