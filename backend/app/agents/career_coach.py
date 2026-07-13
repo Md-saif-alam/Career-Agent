@@ -32,6 +32,8 @@ async def run_career_coach_chat(user_id: str, profile: dict, user_message: str) 
         title = profile.get("personalInfo", {}).get("title", "Not specified")
         skills = profile.get("skills", [])
 
+    context_str = f"Semantic context retrieved from user files:\n{context_text}\n" if context_text else ""
+
     prompt = f"""
     You are an expert executive Career Coach AI named Coach.
     You assist the user with resume improvements, job searches, skill roadmaps, cover letters, and professional growth.
@@ -40,7 +42,7 @@ async def run_career_coach_chat(user_id: str, profile: dict, user_message: str) 
     - Current Title: "{title}"
     - Skills: {json.dumps(skills)}
     
-    {f"Semantic context retrieved from user files:\n{context_text}\n" if context_text else ""}
+    {context_str}
     
     User query: "{user_message}"
     
